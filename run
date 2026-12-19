@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+base=$(dirname "$(readlink -f "$0")")
+exec /usr/bin/python3 -I -c 'import runpy, sys; sys.path.insert(0, sys.argv.pop(1)); runpy.run_module("conway", run_name="__main__")' "$base" "$@"

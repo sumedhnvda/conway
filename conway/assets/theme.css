@@ -1,0 +1,71 @@
+window.conway {
+ background: #0e1116;
+ color: #f4f7fb;
+ font-family: Inter, "Adwaita Sans", Cantarell, sans-serif;
+ font-size: 14px;
+}
+headerbar { background: #0e1116; color: #f4f7fb; padding: 10px 18px; box-shadow: none; border: none; }
+.brand { font-size: 21px; font-weight: 750; letter-spacing: -0.65px; }
+.body { padding: 8px 28px 24px; }
+.panel, .hero { border: 1px solid #2a313c; border-radius: 19px; background: #181d25; }
+.panel { padding: 20px 22px; }
+.hero { background: linear-gradient(115deg,#191e26 41%,#133736); padding: 0 0 0 26px; }
+.hero-copy { padding: 24px 0; }
+.title { font-weight: 740; font-size: 30px; letter-spacing: -1px; }
+.heading { font-size: 18px; letter-spacing: -0.4px; font-weight: 700; }
+.strong { font-weight: 650; }
+.muted { color: #aab6c7; }
+.detail { color: #aab6c7; font-size: 13px; }
+.eyebrow { color: #83e9cd; font-weight: 670; font-size: 12px; letter-spacing: 1px; }
+button, entry, dropdown > button {
+ color: #edf2f7; background: #222933; border: 1px solid #353f4c;
+ border-radius: 10px; padding: 8px 14px; font-weight: 600; min-height: 21px; box-shadow: none;
+}
+button { transition: background 130ms ease; }
+button:hover { background: #303945; }
+button:active { background: #3a4652; }
+button.primary { color: #092921; background: #71e8c6; border-color: #71e8c6; }
+button.primary:hover { background: #96f4d9; }
+button.stop { color: #ffb7b7; background: #42282d; border-color: #77444c; }
+button.stop:hover { background: #65373e; }
+button.flat, button.linker { background: transparent; border-color: transparent; padding: 6px 9px; }
+button.linker { color: #79e7c9; }
+button.flat:hover, button.linker:hover { background: #252f39; }
+button:disabled { opacity: 0.52; }
+button:focus-visible, entry:focus-within { outline: 2px solid #78eacc; outline-offset: 2px; }
+entry { background: #11161d; padding: 11px; font-weight: 450; caret-color: #82e3c3; }
+.tile, .number { color: #78e5c6; background: #163831; border-radius: 12px; padding: 11px; }
+.number { font-weight: 740; border-radius: 22px; min-width: 30px; min-height: 30px; padding: 0; }
+.notice, .issue { padding: 12px 16px; border-radius: 12px; background: #15342f; color: #9af7db; }
+.issue { color: #ffd0a1; background: #382c23; }
+.key { font-size: 12px; font-weight: 650; border: 1px solid #3a4450; border-bottom-width: 2px; padding: 4px 8px; border-radius: 6px; background: #232a34; }
+separator { background: #2b333f; min-height: 1px; }
+switch { background: #465160; color: white; }
+switch:checked { background: #21af8c; }
+switch slider { background: #fcfcfc; }
+spinner { color: #70e5c2; min-width: 20px; min-height: 20px; }
+headerbar windowcontrols button { padding: 0; min-width: 28px; min-height: 28px; background: transparent; border: none; }
+headerbar windowcontrols button:hover { background: #2d3642; }
+headerbar windowcontrols button.close:hover { background: #98434e; }
+
+/* Keep selection and end-of-scroll feedback consistent with Conway's controls. */
+window.conway scrolledwindow overshoot, window.conway scrolledwindow undershoot {
+ background: none; box-shadow: none; border: none;
+}
+window.conway scrollbar { background: transparent; border: none; }
+window.conway scrollbar slider { background: #465c60; border-radius: 12px; border: 3px solid transparent; background-clip: padding-box; }
+window.conway scrollbar slider:hover { background-color: #71dfc0; }
+window.conway selection, window.conway row:selected { background-color: #27554e; color: #f4fffc; }
+window.conway row:selected { border-radius: 9px; }
+window.conway button.stop { background: #2b252b; border-color: #49383e; color: #ffbfba; border-radius: 13px; }
+window.conway button.stop:hover { background: #482f34; }
+window.conway headerbar windowcontrols button { border-radius: 50%; }
+window.conway headerbar windowcontrols button.close:hover { background: #493136; color: #ffcbc6; }
+window.conway .invitation { padding: 14px; background: #0f151b; border-radius: 17px; }
+window.conway .invitation picture { border-radius: 10px; }
+window.conway switch, window.conway switch slider { border-radius: 24px; }
+window.conway .tour-backdrop { background: rgba(7, 10, 14, 0.86); padding: 28px; }
+window.conway .tour-card { background: #141a22; border: 1px solid #355451; border-radius: 22px; padding: 26px; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65); }
+window.conway .tour-dot { min-width: 8px; min-height: 8px; border-radius: 50%; background: #2c3541; }
+window.conway .tour-dot.active { min-width: 24px; border-radius: 6px; background: #71dfc0; }
+window.conway .shortcut-grid { padding-top: 10px; border-top: 1px solid #252c36; }

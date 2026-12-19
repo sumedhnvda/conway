@@ -1,0 +1,8 @@
+<resources>
+    <style name="Conway" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/canvas</item>
+        <item name="android:colorAccent">#13836F</item>
+        <item name="android:colorControlHighlight">#20178369</item>
+    </style>
+    <color name="canvas">#FAFCFB</color>
+</resources>

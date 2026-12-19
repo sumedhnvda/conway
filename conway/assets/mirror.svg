@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="330" height="230" viewBox="0 0 330 230">
+ <defs>
+  <radialGradient id="glow"><stop stop-color="#22dbb8" stop-opacity=".26"/><stop offset="1" stop-color="#22dbb8" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sky" x2=".28" y2="1"><stop stop-color="#066d78"/><stop offset=".65" stop-color="#73ecd0"/><stop offset="1" stop-color="#f5e9b5"/></linearGradient>
+  <linearGradient id="peak" x2=".68" y2=".9"><stop stop-color="#198680"/><stop offset="1" stop-color="#0b4755"/></linearGradient>
+  <linearGradient id="rim" x2=".25" y2="1"><stop stop-color="#cee9e6"/><stop offset="1" stop-color="#688086"/></linearGradient>
+  <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#86f3ce" opacity=".19"/></pattern>
+  <clipPath id="screen"><rect x="50" y="52" width="199" height="122" rx="6"/></clipPath>
+  <clipPath id="small"><rect x="213" y="75" width="68" height="127" rx="11"/></clipPath>
+  <g id="range">
+    <rect width="210" height="131" fill="url(#sky)"/>
+    <circle cx="108" cy="47" r="21" fill="#e4ffdb"/>
+    <path fill="#3eafa1" d="M0 45 38 63 58 60 95 80 134 59 156 53 178 39 210 43V131H0"/>
+    <path fill="url(#peak)" d="M0 44 25 56 41 57 59 69 75 72 112 90 137 85 174 62 210 55V131H0"/>
+    <path fill="#073d48" d="m0 66 25 5 39 19 47 10 11-5 24-4 39-20 25-6v66H0"/>
+    <path fill="#052735" d="m0 104 32-10 27 6 23 9 30-3 45-11 30-14 23-3v53H0"/>
+    <path fill="#031927" d="m0 103 44 9 46 4 32 8 60-17 28-2v26H0"/>
+    <path d="m65 36q4-1 7 2 2-4 6-5m-25-5q3 0 5 2 1-3 4-4" stroke="#165559" fill="none" stroke-linecap="round" stroke-width="1.5"/>
+  </g>
+ </defs>
+ <ellipse cx="172" cy="116" rx="163" ry="115" fill="url(#glow)"/>
+ <rect width="330" height="230" fill="url(#dots)"/>
+ <ellipse cx="159" cy="194" rx="142" ry="11" fill="#061111" opacity=".35"/>
+ <rect x="43" y="45" width="213" height="138" rx="12" fill="#0a131c" stroke="url(#rim)" stroke-width="2"/>
+ <g clip-path="url(#screen)"><use xlink:href="#range" x="46" y="51"/></g>
+ <path fill="url(#rim)" d="M22 180h255v4q-3 7-12 7H34q-9 0-12-7Z"/>
+ <path d="M129 180h41l-2 4h-37Z" fill="#506771"/>
+ <rect x="206" y="69" width="79" height="139" rx="17" fill="#040d15" stroke="url(#rim)" stroke-width="2"/>
+ <g clip-path="url(#small)"><use xlink:href="#range" x="140" y="75"/></g>
+ <circle cx="247" cy="82" r="3.2" fill="#0d1925"/><path d="M236 196h22" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+ <g stroke="#80f9d4" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M263 48q13 2 15 15M265 38q21 3 24 23M267 28q28 3 33 31"/></g>
+</svg>
