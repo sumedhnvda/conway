@@ -29,6 +29,7 @@ KEYS = {
     "Recents": "APP_SWITCH",
     "Quieter": "VOLUME_DOWN",
     "Louder": "VOLUME_UP",
+    "Wake": "WAKEUP",
 }
 SHADE_ACTIONS = {
     "Notifications": "expand-notifications",
@@ -323,6 +324,7 @@ class Bridge(Tools):
         self._remember_cache = None  # (path, mtime_ns, size, dict)
         self._services_cache = None  # (timestamp, dict)
         self._adb_exists_cache = {}
+        self._keep_active_flag = None
         self.adb = binary("adb")
         self.scrcpy = binary("scrcpy")
         self.env = os.environ.copy()
@@ -629,6 +631,28 @@ class Bridge(Tools):
             raise Problem("Unsupported status bar action.")
         self.run("-s", phone.serial, "shell", "cmd", "statusbar", action)
 
+    def _scrcpy_keep_active(self):
+        """Return --keep-active on scrcpy 5+ (works over Wi-Fi and USB), else --stay-awake."""
+        if self._keep_active_flag is not None:
+            return self._keep_active_flag
+        flag = "--keep-active"
+        if self.scrcpy and os.path.exists(self.scrcpy) and subprocess.run is _ORIG_SUBPROCESS_RUN:
+            try:
+                out = subprocess.run(
+                    [self.scrcpy, "--help"],
+                    capture_output=True,
+                    text=True,
+                    errors="replace",
+                    timeout=3,
+                    check=False,
+                ).stdout
+                if "--keep-active" not in out:
+                    flag = "--stay-awake"
+            except (OSError, subprocess.SubprocessError):
+                pass
+        self._keep_active_flag = flag
+        return flag
+
     def command(self, phone, prefs, app=None, recording=None, profile=None):
         self.check(phone)
         if not self.scrcpy:
@@ -654,8 +678,10 @@ class Bridge(Tools):
             cmd.append("--record=" + str(recording))
         if not prefs.control:
             cmd.append("--no-control")
-        elif prefs.dark_phone and not app:
-            cmd.append("--turn-screen-off")
+        else:
+            cmd.append(self._scrcpy_keep_active())
+            if prefs.dark_phone and not app:
+                cmd.append("--turn-screen-off")
         if not prefs.audio or app:
             cmd.append("--no-audio")
         else:

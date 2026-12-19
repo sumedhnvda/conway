@@ -1255,6 +1255,40 @@ class HistoricalBugProperties(unittest.TestCase):
 
         forall(gen, prop, trials=80, seed=136)
 
+    # Property: control=True always keeps Android awake (--keep-active on scrcpy 5+, --stay-awake fallback on 3.x)
+    def test_prop_keep_active_prevents_wifi_idle_blanking(self):
+        def gen(rng):
+            return (
+                rng.choice([True, False]),
+                rng.choice([True, False]),
+                rng.choice([None, ("Clock", "com.android.deskclock")]),
+                rng.choice([True, False]),
+            )
+
+        def prop(sample):
+            control, dark_phone, app, has_keep_active = sample
+            b = bridge.Bridge()
+            b.adb = "/fake/adb"
+            b.scrcpy = "/fake/scrcpy"
+            b._keep_active_flag = "--keep-active" if has_keep_active else "--stay-awake"
+            phone = bridge.Device("usb01", "device", "Phone")
+            prefs = bridge.Preferences(control=control, dark_phone=dark_phone)
+            if not control and app is not None:
+                with self.assertRaises(bridge.Problem):
+                    b.command(phone, prefs, app=app)
+                return
+            cmd = b.command(phone, prefs, app=app)
+            expected_flag = "--keep-active" if has_keep_active else "--stay-awake"
+            if control:
+                self.assertIn(expected_flag, cmd)
+                self.assertEqual("--turn-screen-off" in cmd, dark_phone and app is None)
+            else:
+                self.assertNotIn("--keep-active", cmd)
+                self.assertNotIn("--stay-awake", cmd)
+                self.assertNotIn("--turn-screen-off", cmd)
+
+        forall(gen, prop, trials=80, seed=137)
+
 
 if __name__ == "__main__":
     unittest.main()

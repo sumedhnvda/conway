@@ -327,6 +327,9 @@ class FormalInvariantProofs(unittest.TestCase):
                 self.assertEqual("--audio-source=output" in cmd, audio)
             # Recording & on-top invariants
             self.assertEqual("--always-on-top" in cmd, on_top)
+            # Keep-active / stay-awake invariant: prevent Wi-Fi idle blanking iff control=True
+            has_keep = ("--keep-active" in cmd) or ("--stay-awake" in cmd)
+            self.assertEqual(has_keep, control)
             if rec is not None:
                 self.assertIn("--record=" + str(rec), cmd)
         self.assertEqual(total, 4 * 32 * 4 * 3 * 2)

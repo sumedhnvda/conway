@@ -895,7 +895,7 @@ class Desktop(Gtk.ApplicationWindow):
             (
                 "dark_phone",
                 "Darken phone screen while mirroring",
-                "Use the mirror with the phone screen off. Android can still lock. Alt + Shift + O turns the screen back on.",
+                "Turns off the phone display automatically and keeps Android awake over Wi-Fi or USB. Leave the phone’s Power button alone (pressing it locks Android). Alt + Shift + O lights it back up.",
             ),
             ("on_top", "Keep mirror on top", "Available on supported desktop environments."),
         ]:
@@ -975,7 +975,7 @@ class Desktop(Gtk.ApplicationWindow):
             if not session.app and session.control:
                 panel.append(
                     label(
-                        "Alt + N opens notifications  ·  Alt + S shows recent apps  ·  Alt + Shift + O wakes the phone screen",
+                        "Phone screen darkens automatically  ·  Alt + N notifications  ·  Alt + S recent apps  ·  Right-click or Alt + P wakes if locked  ·  Alt + O darkens again",
                         "detail",
                         True,
                     )
@@ -1074,7 +1074,14 @@ class Desktop(Gtk.ApplicationWindow):
             elif self.page == "home":
                 self.message("Window closed. Android debugging remains authorized.")
 
-        self.worker(monitor, finished)
+        def watch_session():
+            try:
+                result, error = monitor(), None
+            except (Problem, OSError) as exc:
+                result, error = None, str(exc)
+            GLib.idle_add(finished, result, error)
+
+        threading.Thread(target=watch_session, daemon=True, name="conway-session").start()
 
     def stop(self, session, restart=""):
         proc = session.process

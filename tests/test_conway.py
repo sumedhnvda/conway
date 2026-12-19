@@ -158,12 +158,18 @@ adb-JK-LM._adb-tls-connect._tcp device model:Pixel_8
         phone = bridge.Device("usb123", "device", "Phone")
         with tempfile.TemporaryDirectory() as config, patch.dict(os.environ, XDG_CONFIG_HOME=config):
             prefs = bridge.Preferences.load()
-            self.assertIn("--turn-screen-off", self.bridge.command(phone, prefs))
+            cmd = self.bridge.command(phone, prefs)
+            self.assertIn("--turn-screen-off", cmd)
+            self.assertTrue("--keep-active" in cmd or "--stay-awake" in cmd)
             app = ("Files", "org.example.files")
-            self.assertNotIn("--turn-screen-off", self.bridge.command(phone, prefs, app))
+            app_cmd = self.bridge.command(phone, prefs, app)
+            self.assertNotIn("--turn-screen-off", app_cmd)
+            self.assertTrue("--keep-active" in app_cmd or "--stay-awake" in app_cmd)
             prefs.dark_phone = False
             prefs.save()
-            self.assertNotIn("--turn-screen-off", self.bridge.command(phone, bridge.Preferences.load()))
+            lit_cmd = self.bridge.command(phone, bridge.Preferences.load())
+            self.assertNotIn("--turn-screen-off", lit_cmd)
+            self.assertTrue("--keep-active" in lit_cmd or "--stay-awake" in lit_cmd)
 
     def test_mirror_uses_conway_icons(self):
         self.assertEqual(self.bridge.env["SDL_APP_ID"], "io.conway.Mirror")
@@ -191,6 +197,8 @@ adb-JK-LM._adb-tls-connect._tcp device model:Pixel_8
         self.assertIn("--no-clipboard-autosync", cmd)
         self.assertIn("--max-fps=30", cmd)
         self.assertNotIn("--turn-screen-off", cmd)
+        self.assertNotIn("--keep-active", cmd)
+        self.assertNotIn("--stay-awake", cmd)
 
     @patch("sys.argv", ["conway", "mirror"])
     @patch.object(bridge.Bridge, "devices", return_value=bridge.parse_devices("abc device\ndef device"))
