@@ -103,6 +103,7 @@ ALL_SHORTCUTS = (
     ("Close notifications", "Alt + Shift + N", "Collapse the notification shade (or press Alt + B)."),
     ("Recent apps / close apps", "Alt + S", "Open the app switcher, then drag an app card upward to close it."),
     ("Home / Back", "Alt + H  /  Alt + B", "Middle-click goes Home; right-click goes Back."),
+    ("Copy / Paste (2-way)", "Ctrl + C  /  Ctrl + V", "Copy on Linux and paste in phone, or copy on phone and paste on Linux (Alt + Shift + V types text)."),
     ("Volume up / down", "Alt + ↑  /  Alt + ↓", "Adjust phone volume from your keyboard."),
     ("Phone screen off / on", "Alt + O  /  Alt + Shift + O", "Keep your phone display dark while mirroring, or wake it anytime."),
     ("Fullscreen / Rotate", "Alt + F  /  Alt + R", "F11 also toggles fullscreen; Alt + P locks or wakes power."),
@@ -129,9 +130,9 @@ TOUR_STEPS = (
         ("Try: Open Recent apps", "key", "Recents"),
     ),
     (
-        "Everyday navigation from your laptop",
-        "Use Alt + H (or middle-click) for Home, Alt + B (or right-click) for Back, Alt + ↑ / ↓ for Volume, mouse wheel to scroll, and click-and-drag to swipe.",
-        "Alt + H  ·  Alt + B  ·  Alt + ↑ / ↓",
+        "Navigation & two-way copy-paste",
+        "Use Alt + H (or middle-click) for Home, Alt + B (or right-click) for Back, Alt + ↑ / ↓ for Volume, and Ctrl + C / Ctrl + V to copy and paste between your laptop and phone.",
+        "Ctrl + C  /  Ctrl + V  ·  Alt + H",
         None,
     ),
     (
@@ -891,7 +892,11 @@ class Desktop(Gtk.ApplicationWindow):
                 "Play phone audio on laptop",
                 "Routes phone audio to your laptop and mutes the phone speaker. Turn off to keep audio on the phone. Requires Android 11 or newer.",
             ),
-            ("clipboard", "Sync clipboard", "Copied text can include passwords and private messages."),
+            (
+                "clipboard",
+                "Sync clipboard (two-way)",
+                "Copy on Linux and paste on your phone (Ctrl + V / Alt + V), or copy on your phone and paste on Linux. Turn off to stop sharing copied text.",
+            ),
             (
                 "dark_phone",
                 "Darken phone screen while mirroring",

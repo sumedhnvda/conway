@@ -155,7 +155,7 @@ class Preferences:
     guided_devices: str = ""
     control: bool = True
     audio: bool = True
-    clipboard: bool = False
+    clipboard: bool = True
     dark_phone: bool = True
     on_top: bool = False
 

@@ -119,7 +119,7 @@ adb-JK-LM._adb-tls-connect._tcp device model:Pixel_8
         d = bridge.Device("AB-C", "device", "A phone")
         cmd = self.bridge.command(d, bridge.Preferences())
         self.assertIn("--serial=AB-C", cmd)
-        self.assertIn("--no-clipboard-autosync", cmd)
+        self.assertNotIn("--no-clipboard-autosync", cmd)
         self.assertIn("--audio-source=output", cmd)
         self.assertNotIn("--no-audio", cmd)
         self.assertNotIn("--no-control", cmd)
@@ -128,6 +128,16 @@ adb-JK-LM._adb-tls-connect._tcp device model:Pixel_8
             run.assert_called_once_with(
                 "-s", "AB-C", "shell", "input", "-d", "0", "keyevent", "KEYCODE_HOME"
             )
+
+    def test_clipboard_defaults_on_and_respects_saved_choice(self):
+        phone = bridge.Device("usb123", "device", "Phone")
+        with tempfile.TemporaryDirectory() as config, patch.dict(os.environ, XDG_CONFIG_HOME=config):
+            prefs = bridge.Preferences.load()
+            self.assertTrue(prefs.clipboard)
+            self.assertNotIn("--no-clipboard-autosync", self.bridge.command(phone, prefs))
+            prefs.clipboard = False
+            prefs.save()
+            self.assertIn("--no-clipboard-autosync", self.bridge.command(phone, bridge.Preferences.load()))
 
     def test_audio_defaults_to_laptop_and_respects_saved_choice(self):
         phone = bridge.Device("usb123", "device", "Phone")
